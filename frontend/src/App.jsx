@@ -7,19 +7,24 @@ function App() {
     <main>
       <h1>Steph Asauskas</h1>
       <p>Marine Corps veteran, full-stack developer, & full-time snail parent.
-          <br />
+        <br />
         Slow pets, quick deploys.</p>
 
       <Links />
 
       <ProjectCard
         title="Claim²Away"
-        audience="Service Members"
+        audience="Veterans filing VA disability claims, especially for several 
+        conditions at once. It organizes their evidence by condition, tracks 
+        what's still missing, and generates one packet ready for a Fully Developed 
+        Claim, so they don't have to pay a consultant just to get organized."
         built="A full-stack app that helps veterans upload, organize, and track evidence for their claims — built solo with React, Django, and PostgreSQL, with automated tests."
         link="https://claimsquaredaway.com"
-      />
+      >
+        <CaseStudy />
+      </ProjectCard>
 
-      <CaseStudy />
+
 
       <ProjectCard
         title="STAR Civilian (Team project)"
