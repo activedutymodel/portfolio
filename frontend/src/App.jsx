@@ -7,6 +7,7 @@ function App() {
     <main>
       <h1>Steph Asauskas</h1>
       <p>Marine Corps veteran, full-stack developer, & full-time snail parent.
+          <br />
         Slow pets, quick deploys.</p>
 
       <Links />

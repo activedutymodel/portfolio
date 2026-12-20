@@ -1,6 +1,4 @@
-
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Questrial&display=swap");
-
 
 :root {
   --bg: #15121c;
@@ -8,7 +6,9 @@
   --border: #3b3250;
   --text: #e6e8ec;
   --muted: #a3aab8;
-  --accent: #7cc4ff;
+  --accent: #7ee0b8;
+  --mustard: #e1b12c;
+  --purple: #b26bff;
   color-scheme: dark;
 }
 
@@ -39,12 +39,16 @@ main > p:first-of-type {
   text-align: center;
 }
 
-article {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.5rem;
-  margin: 2rem 0;
+/* name */
+h1 {
+  font-family: "Century Gothic", "Questrial", sans-serif;
+  font-size: clamp(2rem, 6vw, 2.5rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.25rem;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--mustard);
 }
 
 p { color: var(--text); }
@@ -60,6 +64,39 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
+/* contact links */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 1rem 0 2rem;
+}
+
+.links a + a {
+  border-left: 1px solid var(--muted);
+  padding-left: 1.25rem;
+}
+
+/* project cards */
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+
+.project-card p {
+  color: #fff;
+  font-style: italic;
+}
+
+.project-card strong {
+  color: var(--mustard);
+  font-style: normal;
+}
+
 iframe {
   width: 100%;
   height: auto;
@@ -68,16 +105,25 @@ iframe {
   border-radius: 8px;
 }
 
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.25rem;
-  margin: 1rem 0 2rem;
-}
-
+/* case study */
 .case-study,
 .case-study h3,
 .case-study h4 {
   font-family: "Century Gothic", "Questrial", sans-serif;
+}
+
+.case-study h3 {
+  text-align: center;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin: 2.5rem 0 1.5rem;
+}
+
+.case-study h4 {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
 }
