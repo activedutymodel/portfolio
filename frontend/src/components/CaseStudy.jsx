@@ -1,7 +1,7 @@
 function CaseStudy() {
     return (
-        <section>
-            <h3>Case study</h3>
+        <details className="toggle case-study">
+            <summary>Case study</summary>
 
             <h4>Problem</h4>
             <p>
@@ -35,7 +35,7 @@ function CaseStudy() {
                 failed PDF service never marks a packet as generated. On the public
                 contact form, they test validation, a hidden bot trap, and rate limiting.
             </p>
-        </section>
+        </details>
     );
 }
 

@@ -1,20 +1,22 @@
-function ProjectCard({ title, audience, built, link, linkText, video }) {
+function ProjectCard({ title, audience, built, link, linkText, video, children }) {
   return (
-    <article>
+    <article className="project-card">
       <h2>{title}</h2>
       <p><strong>Who it's for:</strong> {audience}</p>
       <p><strong>What I built:</strong> {built}</p>
       {video && (
-        <iframe
-          src={video}
-          title={`${title} demo video`}
-          width="640"
-          height="360"
-          allow="fullscreen; picture-in-picture"
-          loading="lazy"
-        ></iframe>
+        <details className="toggle">
+          <summary>Demonstration</summary>
+          <iframe
+            src={video}
+            title={`${title} demo video`}
+            allow="fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+        </details>
       )}
-      <a href={link}>{linkText}</a>
+      {link && <a href={link}>{linkText}</a>}
+      {children}
     </article>
   );
 }
