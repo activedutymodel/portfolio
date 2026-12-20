@@ -1,5 +1,6 @@
 import ProjectCard from "./components/ProjectCard";
 import CaseStudy from "./components/CaseStudy";
+import Links from "./components/Links";
 
 function App() {
   return (
@@ -7,6 +8,8 @@ function App() {
       <h1>Steph Asauskas</h1>
       <p>Marine Corps veteran, full-stack developer, & full-time snail parent.
         Slow pets, quick deploys.</p>
+
+      <Links />
 
       <ProjectCard
         title="Claim²Away"
@@ -23,6 +26,7 @@ function App() {
         built="On a team of four, I built every React page (login, sign-up, dashboard, experience, target careers, and resume), plus the progress timeline. On the backend, I built the Django history app. I also wrote the team README and our Git workflow guide."
         link="TEAM REPO URL"
       />
+
     </main>
   );
 }
