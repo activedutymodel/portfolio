@@ -5,7 +5,7 @@ function App() {
   return (
     <main>
       <h1>Steph Asauskas</h1>
-      <p>Marine Corps veteran, full-stack developer, & full-time snail parent. 
+      <p>Marine Corps veteran, full-stack developer, & full-time snail parent.
         Slow pets, quick deploys.</p>
 
       <ProjectCard
@@ -16,6 +16,13 @@ function App() {
       />
 
       <CaseStudy />
+
+      <ProjectCard
+        title="STAR Civilian (team project)"
+        audience="Veterans translating military experience into civilian careers. It maps their background to target jobs, then generates tailored resumes and STAR interview answers."
+        built="On a team of four, I built every React page (login, sign-up, dashboard, experience, target careers, and resume), plus the progress timeline. On the backend, I built the Django history app. I also wrote the team README and our Git workflow guide."
+        link="TEAM REPO URL"
+      />
     </main>
   );
 }
