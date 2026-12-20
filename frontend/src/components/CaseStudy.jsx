@@ -1,6 +1,6 @@
 function CaseStudy() {
     return (
-        <section>
+        <section className="case-study">
             <h3>Case study</h3>
 
             <h4>Problem</h4>
