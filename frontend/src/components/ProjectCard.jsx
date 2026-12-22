@@ -1,34 +1,53 @@
+// ProjectCard.jsx: one reusable card. App.jsx uses it once per project,
+// passing different props each time.
+
+// The { } pulls each prop out by name. A prop that isn't passed is
+// undefined, so the "&&" checks below skip that part of the card.
 function ProjectCard({ title, tag, audience, built, link, linkText, video, logo, children }) {
-    return (
-        <article className="project-card">
-            <div className="card-top">
-                <div>
-                    <div className="title-row">
-                        <h2>{title}</h2>
-                        {tag && <span className="tag">{tag}</span>}
-                    </div>
-                    <p><strong>Who it's for:</strong> {audience}</p>
-                    <p><strong>What I built:</strong> {built}</p>
-                </div>
-                {logo && <img src={logo} alt="" className="card-logo" />}
-            </div>
+  return (
+    // <article> marks a self-contained piece of content
+    <article className="project-card">
 
-            {video && (
-                <details className="toggle">
-                    <summary>Demonstration</summary>
-                    <iframe
-                        src={video}
-                        title={`${title} demo video`}
-                        allow="fullscreen; picture-in-picture"
-                        loading="lazy"
-                    ></iframe>
-                </details>
-            )}
+      {/* Top of the card: text on the left, logo on the right */}
+      <div className="card-top">
+        <div>
+          {/* Title with the pill tag beside it */}
+          <div className="title-row">
+            <h2>{title}</h2>
+            {/* Only shows the pill if a tag was passed */}
+            {tag && <span className="tag">{tag}</span>}
+          </div>
 
-            {link && <a href={link}>{linkText}</a>}
-            {children}
-        </article>
-    );
+          <p><strong>Who it's for:</strong> {audience}</p>
+          <p><strong>What I built:</strong> {built}</p>
+        </div>
+
+        {/* Logo. alt="" because the title already names the project,
+            so screen readers skip it instead of repeating the name. */}
+        {logo && <img src={logo} alt="" className="card-logo" />}
+      </div>
+
+      {/* Video in a click-to-open toggle. The iframe doesn't load
+          until someone opens it, so the page loads faster. */}
+      {video && (
+        <details className="toggle">
+          <summary>Demonstration</summary>
+          <iframe
+            src={video}
+            title={`${title} demo video`} // names the video for screen readers
+            allow="fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+        </details>
+      )}
+
+      {/* Main button. Only shows if a link was passed. */}
+      {link && <a href={link}>{linkText}</a>}
+
+      {/* Extra content placed between <ProjectCard> tags, like the case study */}
+      {children}
+    </article>
+  );
 }
 
 export default ProjectCard;
