@@ -1,9 +1,15 @@
-function ProjectCard({ title, audience, built, link, linkText, video, children }) {
+function ProjectCard({ title, audience, built, link, linkText, video, logo, children }) {
   return (
     <article className="project-card">
-      <h2>{title}</h2>
-      <p><strong>Who it's for:</strong> {audience}</p>
-      <p><strong>What I built:</strong> {built}</p>
+      <div className="card-top">
+        <div>
+          <h2>{title}</h2>
+          <p><strong>Who it's for:</strong> {audience}</p>
+          <p><strong>What I built:</strong> {built}</p>
+        </div>
+        {logo && <img src={logo} alt={`${title} logo`} className="card-logo" />}
+      </div>
+
       {video && (
         <details className="toggle">
           <summary>Demonstration</summary>
@@ -15,6 +21,7 @@ function ProjectCard({ title, audience, built, link, linkText, video, children }
           ></iframe>
         </details>
       )}
+
       {link && <a href={link}>{linkText}</a>}
       {children}
     </article>
