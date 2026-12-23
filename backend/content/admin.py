@@ -1,5 +1,6 @@
 from django.contrib import admin
-from .models import LinkClick, Project, ContactMessage
+from .models import LinkClick, Project, ContactMessage, Resume
+from .views import ProjectList, ContactCreate, ClickCreate, CurrentResume
 
 
 @admin.register(Project)
@@ -21,5 +22,11 @@ class LinkClickAdmin(admin.ModelAdmin):
     list_filter = ["link"]              # click a link name to see its count
     date_hierarchy = "clicked_at"       # browse by day, month, or year
     readonly_fields = ["link", "clicked_at"]
+
+
+@admin.register(Resume)
+class ResumeAdmin(admin.ModelAdmin):
+    list_display = ["kind", "uploaded_at"]
+    list_filter = ["kind"]
 
 

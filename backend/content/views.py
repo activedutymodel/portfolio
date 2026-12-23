@@ -1,6 +1,7 @@
 from rest_framework import generics, permissions
 from rest_framework.response import Response
-from .models import Project, ContactMessage
+from rest_framework.views import APIView
+from .models import Project, ContactMessage, Resume, LinkClick
 from .serializers import ProjectSerializer, ContactMessageSerializer, LinkClickSerializer, LinkClick
 
 
@@ -33,3 +34,15 @@ class ClickCreate(generics.CreateAPIView):
     permission_classes = [permissions.AllowAny]
     authentication_classes = []
     throttle_scope = "clicks"   # stops anyone from inflating the counts
+
+
+class CurrentResume(APIView):
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
+
+    def get(self, request):
+        urls = {}
+        for kind, _label in Resume.KINDS:
+            latest = Resume.objects.filter(kind=kind).first()  # newest, thanks to ordering
+            urls[kind] = request.build_absolute_uri(latest.file.url) if latest else None
+        return Response(urls)
