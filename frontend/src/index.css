@@ -310,3 +310,114 @@ iframe {
   text-align: center;
   min-height: 1.6em;             /* stops the page jumping when a message appears */
 }
+
+/* ---------- Menu (NavMenu.jsx) ---------- */
+/* Pinned to the top-left corner, even while scrolling */
+.nav-menu {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;               /* stays on top of the page content */
+}
+
+/* The round button that holds the three lines */
+.menu-button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;               /* 44px: an easy tap target on phones */
+  height: 44px;
+  padding: 0 11px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Each of the three lines */
+.menu-button span {
+  display: block;
+  height: 2px;
+  background: var(--mustard);
+  border-radius: 2px;
+}
+
+.menu-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The dropdown list of pages */
+.menu-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem;
+  min-width: 160px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.menu-list a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.menu-list a:hover {
+  background: var(--border);
+}
+
+/* The page you're on: NavLink adds the "active" class */
+.menu-list a.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- Pages ---------- */
+.center {
+  text-align: center;
+}
+
+/* Dates on blog posts */
+.post-date {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* A full blog post: comfortable reading */
+.post h2,
+.post h3 {
+  margin-top: 2rem;
+}
+
+.post img {
+  max-width: 100%;           /* images never overflow the page */
+}
+
+/* About page */
+.about {
+  margin-top: 2.5rem;
+}
+
+.about-figure {
+  margin: 1.5rem auto 2.5rem;
+  max-width: 480px;
+}
+
+.about-figure figcaption {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.about-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 0;                 /* square corners */
+  border: 3px solid var(--mustard);
+}
