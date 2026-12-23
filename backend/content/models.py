@@ -1,4 +1,5 @@
 from django.db import models
+from django.core.validators import FileExtensionValidator 
 
 
 class Project(models.Model):
@@ -51,5 +52,23 @@ class LinkClick(models.Model):
 
     def __str__(self):
         return f"{self.get_link_display()} at {self.clicked_at:%Y-%m-%d %H:%M}"
+
+
+class Resume(models.Model):
+    """An uploaded résumé PDF. The newest of each kind is the one shown."""
+
+    KINDS = [("display", "Display"), ("print", "Printer-friendly")]
+    kind = models.CharField(max_length=10, choices=KINDS, default="display")
+    file = models.FileField(
+        upload_to="resumes/",
+        validators=[FileExtensionValidator(["pdf"])],   # PDFs only
+    )
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-uploaded_at"]   # newest first
+
+    def __str__(self):
+        return f"{self.get_kind_display()} ({self.uploaded_at:%Y-%m-%d})"
 
 

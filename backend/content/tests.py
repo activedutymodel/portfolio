@@ -1,8 +1,10 @@
 from django.core.cache import cache
+from django.core.exceptions import ValidationError
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
 from rest_framework.test import APITestCase
-from .models import Project, ContactMessage, LinkClick
+from .models import Project, ContactMessage, LinkClick, Resume
 
 
 class ProjectApiTests(APITestCase):
@@ -91,3 +93,26 @@ class ClickApiTests(APITestCase):
         for _ in range(60):
             self.client.post(self.url, {"link": "github"})
         self.assertEqual(self.client.post(self.url, {"link": "github"}).status_code, 429)
+
+
+class ResumeApiTests(APITestCase):
+    def setUp(self):
+        self.url = reverse("resume")
+
+    def pdf(self, name="resume.pdf"):
+        return SimpleUploadedFile(name, b"%PDF-test", content_type="application/pdf")
+
+    def test_nothing_uploaded_gives_nulls(self):
+        self.assertEqual(self.client.get(self.url).data, {"display": None, "print": None})
+
+    def test_newest_upload_is_returned(self):
+        Resume.objects.create(kind="display", file=self.pdf("old.pdf"))
+        Resume.objects.create(kind="display", file=self.pdf("new.pdf"))
+        self.assertIn("new", self.client.get(self.url).data["display"])
+
+    def test_only_pdfs_are_allowed(self):
+        resume = Resume(kind="display", file=self.pdf("resume.exe"))
+        with self.assertRaises(ValidationError):
+            resume.full_clean()
+
+

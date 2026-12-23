@@ -100,8 +100,9 @@ CORS_ALLOWED_ORIGINS = [
 
 REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.ScopedRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {
-        "contact": "5/hour",
-        "clicks": "60/hour",
-    },
+    "DEFAULT_THROTTLE_RATES": {"contact": "5/hour", "clicks": "60/hour"},
 }
+
+MEDIA_URL = "media/"
+
+MEDIA_ROOT = BASE_DIR / "media"
