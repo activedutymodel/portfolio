@@ -1,5 +1,6 @@
 from django.db import models
 from django.core.validators import FileExtensionValidator 
+from django.utils import timezone 
 
 
 class Project(models.Model):
@@ -71,4 +72,20 @@ class Resume(models.Model):
     def __str__(self):
         return f"{self.get_kind_display()} ({self.uploaded_at:%Y-%m-%d})"
 
+
+class Post(models.Model):
+    """A blog or case study post, written in Markdown."""
+
+    title = models.CharField(max_length=150)
+    slug = models.SlugField(unique=True)             # the post's URL, e.g. "building-claim2away"
+    summary = models.CharField(max_length=300)       # short preview for the post list
+    body = models.TextField()                        # the full post, in Markdown
+    published_at = models.DateTimeField(default=timezone.now)
+    is_published = models.BooleanField(default=False)  # drafts stay hidden
+
+    class Meta:
+        ordering = ["-published_at"]                 # newest first
+
+    def __str__(self):
+        return self.title
 
