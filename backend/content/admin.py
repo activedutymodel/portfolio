@@ -1,6 +1,5 @@
 from django.contrib import admin
-from .models import LinkClick, Project, ContactMessage, Resume
-from .views import ProjectList, ContactCreate, ClickCreate, CurrentResume
+from .models import Project, ContactMessage, LinkClick, Resume, Post
 
 
 @admin.register(Project)
@@ -30,3 +29,8 @@ class ResumeAdmin(admin.ModelAdmin):
     list_filter = ["kind"]
 
 
+@admin.register(Post)
+class PostAdmin(admin.ModelAdmin):
+    list_display = ["title", "published_at", "is_published"]
+    list_editable = ["is_published"]
+    prepopulated_fields = {"slug": ["title"]}   # fills the slug as you type the title

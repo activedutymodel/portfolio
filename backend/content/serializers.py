@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Project, ContactMessage, LinkClick
+from .models import Project, ContactMessage, LinkClick, Post
 
 
 class ProjectSerializer(serializers.ModelSerializer):
@@ -22,5 +22,17 @@ class LinkClickSerializer(serializers.ModelSerializer):
     class Meta:
         model = LinkClick
         fields = ["link"]   # choices= rejects anything not in the list
+
+
+class PostListSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Post
+        fields = ["title", "slug", "summary", "published_at"]   # no body: keeps the list light
+
+
+class PostDetailSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Post
+        fields = ["title", "slug", "summary", "body", "published_at"]
 
 

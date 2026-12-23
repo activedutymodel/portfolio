@@ -1,10 +1,9 @@
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import TestCase
 from django.urls import reverse
 from rest_framework.test import APITestCase
-from .models import Project, ContactMessage, LinkClick, Resume
+from .models import Project, ContactMessage, LinkClick, Resume, Post
 
 
 class ProjectApiTests(APITestCase):
@@ -26,8 +25,7 @@ class ProjectApiTests(APITestCase):
         self.assertEqual(titles, ["First", "Second"])
 
     def test_public_cannot_create_projects(self):
-        response = self.client.post(self.url, {"title": "Spam"})
-        self.assertEqual(response.status_code, 405)
+        self.assertEqual(self.client.post(self.url, {"title": "Spam"}).status_code, 405)
 
 
 class ContactApiTests(APITestCase):
@@ -59,7 +57,6 @@ class ContactApiTests(APITestCase):
         self.assertEqual(self.send(message="x" * 2001).status_code, 400)
 
     def test_bot_trap_saves_nothing(self):
-        # Bots get the same "success" answer, so they can't tell
         self.assertEqual(self.send(website="spam.com").status_code, 201)
         self.assertEqual(ContactMessage.objects.count(), 0)
 
@@ -78,8 +75,7 @@ class ClickApiTests(APITestCase):
         self.url = reverse("clicks")
 
     def test_valid_click_is_saved(self):
-        response = self.client.post(self.url, {"link": "resume"})
-        self.assertEqual(response.status_code, 201)
+        self.assertEqual(self.client.post(self.url, {"link": "resume"}).status_code, 201)
         self.assertEqual(LinkClick.objects.get().link, "resume")
 
     def test_unknown_link_is_rejected(self):
@@ -111,8 +107,25 @@ class ResumeApiTests(APITestCase):
         self.assertIn("new", self.client.get(self.url).data["display"])
 
     def test_only_pdfs_are_allowed(self):
-        resume = Resume(kind="display", file=self.pdf("resume.exe"))
         with self.assertRaises(ValidationError):
-            resume.full_clean()
+            Resume(kind="display", file=self.pdf("resume.exe")).full_clean()
 
 
+class PostApiTests(APITestCase):
+    def setUp(self):
+        Post.objects.create(title="Live", slug="live", summary="s", body="Full **text**", is_published=True)
+        Post.objects.create(title="Draft", slug="draft", summary="s", body="b")
+
+    def test_list_shows_only_published_posts(self):
+        titles = [p["title"] for p in self.client.get(reverse("post-list")).data]
+        self.assertEqual(titles, ["Live"])
+
+    def test_list_leaves_out_the_body(self):
+        self.assertNotIn("body", self.client.get(reverse("post-list")).data[0])
+
+    def test_detail_includes_the_body(self):
+        response = self.client.get(reverse("post-detail", args=["live"]))
+        self.assertEqual(response.data["body"], "Full **text**")
+
+    def test_drafts_are_not_found(self):
+        self.assertEqual(self.client.get(reverse("post-detail", args=["draft"])).status_code, 404)
