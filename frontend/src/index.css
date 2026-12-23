@@ -9,14 +9,22 @@
    Variables used everywhere as var(--name). Change a color here and
    it updates across the whole site. */
 :root {
-  --bg: #15121c;      /* page background (deep purple-black) */
-  --card: #231e30;    /* card background */
-  --border: #3b3250;  /* card outlines */
-  --text: #e6e8ec;    /* main text (soft white) */
-  --muted: #a3aab8;   /* quieter gray: link dividers */
-  --accent: #7ee0b8;  /* mint green: links, button, tags, labels */
-  --mustard: #e1b12c; /* name outline and card labels */
-  color-scheme: dark; /* makes scrollbars and form controls dark too */
+  --bg: #15121c;
+  /* page background (deep purple-black) */
+  --card: #231e30;
+  /* card background */
+  --border: #3b3250;
+  /* card outlines */
+  --text: #e6e8ec;
+  /* main text (soft white) */
+  --muted: #a3aab8;
+  /* quieter gray: link dividers */
+  --accent: #7ee0b8;
+  /* mint green: links, button, tags, labels */
+  --mustard: #e1b12c;
+  /* name outline and card labels */
+  color-scheme: dark;
+  /* makes scrollbars and form controls dark too */
 }
 
 /* Width and height include padding and borders, which makes sizing predictable */
@@ -26,9 +34,11 @@
 
 /* ---------- Page basics ---------- */
 body {
-  margin: 0;                       /* removes the browser's default gap */
+  margin: 0;
+  /* removes the browser's default gap */
   font-family: "Poppins", sans-serif;
-  line-height: 1.6;                /* space between lines, for readability */
+  line-height: 1.6;
+  /* space between lines, for readability */
   color: var(--text);
   background: var(--bg);
 }
@@ -61,14 +71,18 @@ main>p:first-of-type {
 /* ---------- Name ---------- */
 h1 {
   font-family: "Century Gothic", "Questrial", sans-serif;
-  font-size: clamp(2rem, 6vw, 2.5rem); /* min, scales with screen, max */
+  font-size: clamp(2rem, 6vw, 2.5rem);
+  /* min, scales with screen, max */
   font-style: normal;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  margin-bottom: 0.25rem;              /* pulls the one-liner closer */
-  color: transparent;                  /* hollow letters... */
-  -webkit-text-stroke: 1.5px var(--mustard); /* ...with a mustard outline */
+  margin-bottom: 0.25rem;
+  /* pulls the one-liner closer */
+  color: transparent;
+  /* hollow letters... */
+  -webkit-text-stroke: 1.5px var(--mustard);
+  /* ...with a mustard outline */
 }
 
 /* ---------- Text and links ---------- */
@@ -82,7 +96,8 @@ strong {
 
 a {
   color: var(--accent);
-  text-underline-offset: 3px; /* moves the underline down a little */
+  text-underline-offset: 3px;
+  /* moves the underline down a little */
 }
 
 /* Outline shown when someone tabs to a link with the keyboard */
@@ -93,10 +108,13 @@ a:focus-visible {
 
 /* ---------- Contact links (Links.jsx) ---------- */
 .links {
-  display: flex;           /* puts the links in a row */
-  flex-wrap: wrap;         /* lets them drop to a new line on small screens */
+  display: flex;
+  /* puts the links in a row */
+  flex-wrap: wrap;
+  /* lets them drop to a new line on small screens */
   justify-content: center;
-  gap: 1.25rem;            /* space between links */
+  gap: 1.25rem;
+  /* space between links */
   margin: 1rem 0 2rem;
 }
 
@@ -111,9 +129,12 @@ a:focus-visible {
 .project-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 12px;     /* rounded corners */
-  padding: 1.5rem;         /* space inside the card */
-  margin: 2rem 0;          /* space between cards */
+  border-radius: 12px;
+  /* rounded corners */
+  padding: 1.5rem;
+  /* space inside the card */
+  margin: 2rem 0;
+  /* space between cards */
 }
 
 /* Card answers in white */
@@ -144,7 +165,8 @@ iframe {
   text-transform: uppercase;
   letter-spacing: 0.15em;
   margin: 1.5rem 0 1rem;
-  cursor: pointer;         /* hand cursor, so it looks clickable */
+  cursor: pointer;
+  /* hand cursor, so it looks clickable */
 }
 
 /* Keyboard focus outline for the toggles */
@@ -177,15 +199,18 @@ iframe {
 .card-top {
   display: flex;
   gap: 1.5rem;
-  align-items: flex-start;  /* lines things up at the top */
+  align-items: flex-start;
+  /* lines things up at the top */
 }
 
 /* Logo in a light rounded tile, so dark logos stay visible */
 .card-logo {
   width: 96px;
   height: 96px;
-  object-fit: contain;      /* fits the whole logo without stretching */
-  flex-shrink: 0;           /* stops the text from squeezing the logo */
+  object-fit: contain;
+  /* fits the whole logo without stretching */
+  flex-shrink: 0;
+  /* stops the text from squeezing the logo */
   padding: 0.5rem;
   background: rgba(255, 255, 255, 0.9);
   border-radius: 12px;
@@ -203,14 +228,18 @@ iframe {
    case study don't turn into buttons. */
 .project-card>a {
   display: block;
-  width: fit-content;       /* only as wide as its text */
-  margin: 1rem auto 0;      /* auto on the sides centers it */
+  width: fit-content;
+  /* only as wide as its text */
+  margin: 1rem auto 0;
+  /* auto on the sides centers it */
   padding: 0.6rem 1.25rem;
   background: var(--accent);
-  color: var(--bg);         /* dark text on mint, for contrast */
+  color: var(--bg);
+  /* dark text on mint, for contrast */
   border-radius: 8px;
   font-weight: 600;
-  text-decoration: none;    /* removes the underline */
+  text-decoration: none;
+  /* removes the underline */
 }
 
 /* Brightens the button slightly on hover */
@@ -223,7 +252,8 @@ iframe {
   display: inline-block;
   padding: 0.2rem 0.7rem;
   border: 1px solid var(--accent);
-  border-radius: 999px;     /* fully rounded ends */
+  border-radius: 999px;
+  /* fully rounded ends */
   color: var(--accent);
   font-size: 0.7rem;
   font-weight: 600;
@@ -234,9 +264,12 @@ iframe {
 /* Puts the title and the pill side by side */
 .title-row {
   display: flex;
-  align-items: center;      /* lines the pill up with the middle of the title */
-  flex-wrap: wrap;          /* pill drops below the title on narrow screens */
-  gap: 6.5rem;              /* space between title and pill */
+  align-items: center;
+  /* lines the pill up with the middle of the title */
+  flex-wrap: wrap;
+  /* pill drops below the title on narrow screens */
+  gap: 6.5rem;
+  /* space between title and pill */
 }
 
 .title-row h2 {
@@ -267,7 +300,8 @@ iframe {
 
 .contact input,
 .contact textarea {
-  font: inherit;                 /* use Poppins, not the browser default */
+  font: inherit;
+  /* use Poppins, not the browser default */
   color: var(--text);
   background: var(--bg);
   border: 1px solid var(--border);
@@ -308,7 +342,8 @@ iframe {
 
 .form-status {
   text-align: center;
-  min-height: 1.6em;             /* stops the page jumping when a message appears */
+  min-height: 1.6em;
+  /* stops the page jumping when a message appears */
 }
 
 /* ---------- Menu (NavMenu.jsx) ---------- */
@@ -317,7 +352,8 @@ iframe {
   position: fixed;
   top: 1rem;
   left: 1rem;
-  z-index: 10;               /* stays on top of the page content */
+  z-index: 10;
+  /* stays on top of the page content */
 }
 
 /* The round button that holds the three lines */
@@ -326,7 +362,8 @@ iframe {
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 44px;               /* 44px: an easy tap target on phones */
+  width: 44px;
+  /* 44px: an easy tap target on phones */
   height: 44px;
   padding: 0 11px;
   background: var(--card);
@@ -395,7 +432,8 @@ iframe {
 }
 
 .post img {
-  max-width: 100%;           /* images never overflow the page */
+  max-width: 100%;
+  /* images never overflow the page */
 }
 
 /* About page */
@@ -418,6 +456,48 @@ iframe {
 .about-figure img {
   width: 100%;
   height: auto;
-  border-radius: 0;                 /* square corners */
+  border-radius: 0;
+  /* square corners */
   border: 3px solid var(--mustard);
+}
+
+/* Two photos side by side, same height */
+.photo-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* two equal columns */
+  gap: 0.75rem;
+}
+
+.photo-pair img {
+  aspect-ratio: 3 / 4;
+  /* both the same shape */
+  object-fit: cover;
+  /* fills the box without stretching */
+}
+
+.about-headshot {
+  display: block;
+  width: 180px;
+  height: 180px;
+  margin: 1.5rem auto 0;
+  object-fit: cover;
+  border-radius: 50%;
+  /* circle */
+  border: 3px solid var(--mustard);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Respect people who've turned off motion in their settings */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+#contact {
+  scroll-margin-top: 4rem;
 }
