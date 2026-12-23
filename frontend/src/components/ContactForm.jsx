@@ -32,8 +32,8 @@ function ContactForm() {
 
       <form onSubmit={handleSubmit}>
         {/* Each label's htmlFor matches its input's id, for screen readers */}
-        <label htmlFor="name">Name (optional)</label>
-        <input id="name" name="name" maxLength="100" />
+        <label htmlFor="name">Name</label>
+        <input id="name" name="name" maxLength="100" required />
 
         <label htmlFor="email">Email</label>
         <input id="email" name="email" type="email" required />
