@@ -6,6 +6,8 @@ import Links from "./components/Links";
 import fallbackProjects from "./data/projects";
 import c2aLogo from "./assets/c2a-logo.png";
 import starLogo from "./assets/star-logo.svg";
+import ContactForm from "./components/ContactForm";
+
 
 // Where the API lives. Uses localhost unless VITE_API_URL is set (for deploy).
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
@@ -66,6 +68,9 @@ function App() {
           {project.title === "Claim²Away" && <CaseStudy />}
         </ProjectCard>
       ))}
+
+      <ContactForm />
+      
     </main>
   );
 }
