@@ -19,3 +19,19 @@ class Project(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class ContactMessage(models.Model):
+    """A message sent through the portfolio's contact form."""
+
+    name = models.CharField(max_length=100, blank=True)
+    email = models.EmailField()                        # so you can reply
+    message = models.TextField(max_length=2000)
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_read = models.BooleanField(default=False)       # tick it off in admin
+
+    class Meta:
+        ordering = ["-created_at"]                     # newest first
+
+    def __str__(self):
+        return f"{self.email}: {self.message[:40]}"

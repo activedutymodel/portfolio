@@ -1,6 +1,7 @@
 from rest_framework import generics, permissions
-from .models import Project
-from .serializers import ProjectSerializer
+from rest_framework.response import Response
+from .models import Project, ContactMessage
+from .serializers import ProjectSerializer, ContactMessageSerializer
 
 
 class ProjectList(generics.ListAPIView):
@@ -9,3 +10,19 @@ class ProjectList(generics.ListAPIView):
 
     def get_queryset(self):
         return Project.objects.filter(is_published=True)
+
+
+class ContactCreate(generics.CreateAPIView):
+    serializer_class = ContactMessageSerializer
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []        # old login tokens can't block the form
+    throttle_scope = "contact"         # rate limit, set in settings.py
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        # If the trap field is filled, it's a bot: pretend it worked, save nothing
+        if serializer.validated_data.pop("website", ""):
+            return Response(status=201)
+        serializer.save()
+        return Response(status=201)
