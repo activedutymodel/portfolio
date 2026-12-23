@@ -1,9 +1,13 @@
 // ProjectCard.jsx: one reusable card. App.jsx uses it once per project,
 // passing different props each time.
 
+// Records clicks on the main button (see track.js)
+import { track } from "../track";
+
 // The { } pulls each prop out by name. A prop that isn't passed is
 // undefined, so the "&&" checks below skip that part of the card.
-function ProjectCard({ title, tag, audience, built, link, linkText, video, logo, children }) {
+// trackId: the name a button click is saved under, e.g. "claim2away".
+function ProjectCard({ title, tag, audience, built, link, linkText, video, logo, trackId, children }) {
   return (
     // <article> marks a self-contained piece of content
     <article className="project-card">
@@ -41,8 +45,13 @@ function ProjectCard({ title, tag, audience, built, link, linkText, video, logo,
         </details>
       )}
 
-      {/* Main button. Only shows if a link was passed. */}
-      {link && <a href={link}>{linkText}</a>}
+      {/* Main button. Only shows if a link was passed.
+          On click, records it, but only if this card has a trackId. */}
+      {link && (
+        <a href={link} onClick={() => trackId && track(trackId)}>
+          {linkText}
+        </a>
+      )}
 
       {/* Extra content placed between <ProjectCard> tags, like the case study */}
       {children}

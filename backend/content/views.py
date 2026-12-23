@@ -1,7 +1,7 @@
 from rest_framework import generics, permissions
 from rest_framework.response import Response
 from .models import Project, ContactMessage
-from .serializers import ProjectSerializer, ContactMessageSerializer
+from .serializers import ProjectSerializer, ContactMessageSerializer, LinkClickSerializer, LinkClick
 
 
 class ProjectList(generics.ListAPIView):
@@ -26,3 +26,10 @@ class ContactCreate(generics.CreateAPIView):
             return Response(status=201)
         serializer.save()
         return Response(status=201)
+
+
+class ClickCreate(generics.CreateAPIView):
+    serializer_class = LinkClickSerializer
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
+    throttle_scope = "clicks"   # stops anyone from inflating the counts

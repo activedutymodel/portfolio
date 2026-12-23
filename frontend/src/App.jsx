@@ -63,6 +63,7 @@ function App() {
           linkText={project.link_text}     // API uses snake_case
           video={project.video}
           logo={logos[project.title]}
+          trackId={project.title === "Claim²Away" ? "claim2away" : undefined}
         >
           {/* Only Claim²Away gets the case study */}
           {project.title === "Claim²Away" && <CaseStudy />}
