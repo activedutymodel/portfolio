@@ -27,7 +27,7 @@ function ContactForm() {
   }
 
   return (
-    <section className="contact" aria-labelledby="contact-title">
+    <section className="contact" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Get in touch</h2>
 
       <form onSubmit={handleSubmit}>

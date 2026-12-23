@@ -23,6 +23,7 @@ function Links() {
       <a href="https://github.com/activedutymodel" onClick={() => track("github")}>GitHub</a>
       <a href="https://www.linkedin.com/in/stephanieasauskas" onClick={() => track("linkedin")}>LinkedIn</a>
       <a href={resumeUrl} onClick={() => track("resume")}>Résumé</a>
+      <a href="#contact">Contact</a>
     </nav>
   );
 }
