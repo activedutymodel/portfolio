@@ -1,6 +1,5 @@
 from rest_framework import serializers
-from .models import Project
-from .models import Project, ContactMessage
+from .models import Project, ContactMessage, LinkClick
 
 
 class ProjectSerializer(serializers.ModelSerializer):
@@ -17,5 +16,11 @@ class ContactMessageSerializer(serializers.ModelSerializer):
     class Meta:
         model = ContactMessage
         fields = ["name", "email", "message", "website"]
+
+
+class LinkClickSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = LinkClick
+        fields = ["link"]   # choices= rejects anything not in the list
 
 

@@ -35,3 +35,21 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f"{self.email}: {self.message[:40]}"
+
+
+class LinkClick(models.Model):
+    """One click on a tracked link. No personal data is stored."""
+
+    LINKS = [
+        ("resume", "Résumé"),
+        ("github", "GitHub"),
+        ("linkedin", "LinkedIn"),
+        ("claim2away", "Claim²Away live"),
+    ]
+    link = models.CharField(max_length=20, choices=LINKS)  # only these are allowed
+    clicked_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.get_link_display()} at {self.clicked_at:%Y-%m-%d %H:%M}"
+
+

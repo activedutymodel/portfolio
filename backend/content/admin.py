@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Project, ContactMessage
+from .models import LinkClick, Project, ContactMessage
 
 
 @admin.register(Project)
@@ -13,5 +13,13 @@ class ContactMessageAdmin(admin.ModelAdmin):
     list_display = ["email", "name", "created_at", "is_read"]
     list_editable = ["is_read"]
     readonly_fields = ["name", "email", "message", "created_at"]
+
+
+@admin.register(LinkClick)
+class LinkClickAdmin(admin.ModelAdmin):
+    list_display = ["link", "clicked_at"]
+    list_filter = ["link"]              # click a link name to see its count
+    date_hierarchy = "clicked_at"       # browse by day, month, or year
+    readonly_fields = ["link", "clicked_at"]
 
 

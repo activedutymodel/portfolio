@@ -2,7 +2,7 @@ from django.core.cache import cache
 from django.test import TestCase
 from django.urls import reverse
 from rest_framework.test import APITestCase
-from .models import Project, ContactMessage
+from .models import Project, ContactMessage, LinkClick
 
 
 class ProjectApiTests(APITestCase):
@@ -68,3 +68,26 @@ class ContactApiTests(APITestCase):
 
     def test_public_cannot_read_messages(self):
         self.assertEqual(self.client.get(self.url).status_code, 405)
+
+
+class ClickApiTests(APITestCase):
+    def setUp(self):
+        cache.clear()
+        self.url = reverse("clicks")
+
+    def test_valid_click_is_saved(self):
+        response = self.client.post(self.url, {"link": "resume"})
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(LinkClick.objects.get().link, "resume")
+
+    def test_unknown_link_is_rejected(self):
+        self.assertEqual(self.client.post(self.url, {"link": "hacker"}).status_code, 400)
+        self.assertEqual(LinkClick.objects.count(), 0)
+
+    def test_public_cannot_read_clicks(self):
+        self.assertEqual(self.client.get(self.url).status_code, 405)
+
+    def test_too_many_clicks_are_blocked(self):
+        for _ in range(60):
+            self.client.post(self.url, {"link": "github"})
+        self.assertEqual(self.client.post(self.url, {"link": "github"}).status_code, 429)
