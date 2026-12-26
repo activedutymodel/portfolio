@@ -419,21 +419,73 @@ iframe {
   text-align: center;
 }
 
-/* Dates on blog posts */
-.post-date {
-  color: var(--muted);
-  font-size: 0.9rem;
+/* ---------- Blog post (BlogPost.jsx) ---------- */
+/* A comfortable reading width: about 65 characters per line */
+.post {
+  max-width: 65ch;
+  margin: 0 auto;
 }
 
-/* A full blog post: comfortable reading */
-.post h2,
-.post h3 {
-  margin-top: 2rem;
+/* Post title: solid color instead of the hollow name style,
+   since long titles are hard to read as outlines */
+.post h1 {
+  color: var(--text);
+  -webkit-text-stroke: 0;
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  text-align: left;
+  margin-top: 1rem;
+}
+
+/* Section headings: the same uppercase label look as the case study */
+.post h2 {
+  font-family: "Century Gothic", "Questrial", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 1rem;
+  color: var(--mustard);
+  margin: 2.5rem 0 0.75rem;
+}
+
+/* Body text: a little larger, with room to breathe */
+.post p,
+.post li {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.post p {
+  margin: 0 0 1.25rem;
+}
+
+/* Quotes: an indented, mint-edged block */
+.post blockquote {
+  margin: 1.5rem 0;
+  padding: 0.5rem 1.25rem;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Inline code, like `useEffect` */
+.post code {
+  font-family: Consolas, ui-monospace, monospace;
+  background: var(--card);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
 }
 
 .post img {
   max-width: 100%;
-  /* images never overflow the page */
+  border-radius: 8px;
+}
+
+/* Dates on blog posts */
+.post-date {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 /* About page */
