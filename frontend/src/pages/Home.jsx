@@ -1,6 +1,7 @@
-// Home.jsx: the main page. Intro, links, project cards, contact form.
+// Home.jsx: the main page. Intro, links, featured projects, The Coding Lab, contact form.
 import { useState, useEffect } from "react";
 import ProjectCard from "../components/ProjectCard";
+import LabCard from "../components/LabCard";            // NEW
 import CaseStudy from "../components/CaseStudy";
 import Links from "../components/Links";
 import ContactForm from "../components/ContactForm";
@@ -38,6 +39,11 @@ function Home() {
     return () => controller.abort();       // cancel if the page closes first
   }, []);
 
+  // NEW: split the projects into the two sections.
+  // Anything not marked "lab" counts as featured, so older data still shows up.
+  const featured = projects.filter((project) => project.section !== "lab");
+  const lab = projects.filter((project) => project.section === "lab");
+
   return (
     <>
       <img src={logo} alt="Cyber Snail logo" className="site-logo" />
@@ -50,8 +56,8 @@ function Home() {
 
       <Links />
 
-      {/* One card per project */}
-      {projects.map((project) => (
+      {/* Big cards: one per featured project */}
+      {featured.map((project) => (
         <ProjectCard
           key={project.id}
           title={project.title}
@@ -67,6 +73,26 @@ function Home() {
           {project.title === "Claim²Away" && <CaseStudy />}
         </ProjectCard>
       ))}
+
+      {/* NEW: The Coding Lab. Only shows if there's at least one lab project */}
+      {lab.length > 0 && (
+        <section className="lab" aria-labelledby="lab-heading">
+          <h2 id="lab-heading">The Coding Lab</h2>
+          <p className="lab-intro">Smaller builds where I practice new tools.</p>
+          <div className="lab-grid">
+            {lab.map((project) => (
+              <LabCard
+                key={project.id}
+                title={project.title}
+                audience={project.audience}
+                built={project.built}
+                link={project.link}
+                linkText={project.link_text}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       <ContactForm />
     </>

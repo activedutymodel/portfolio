@@ -276,6 +276,13 @@ iframe {
   margin: 0.5rem 0;
 }
 
+/* Tag centered at the top of each card */
+.tag-row {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+
 /* ---------- Contact form (ContactForm.jsx) ---------- */
 .contact {
   background: var(--card);
@@ -558,6 +565,84 @@ html {
   display: block;
   width: min(100%, 420px);
   margin: 0 auto 1rem;
+}
+
+/* ---------- The Coding Lab (LabCard.jsx) ---------- */
+.lab {
+  margin: 3rem 0 2rem;
+}
+
+/* Section title: same uppercase label style as the toggles */
+.lab h2 {
+  font-family: "Century Gothic", "Questrial", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 1.25rem;
+  text-align: center;
+  color: var(--mustard);
+  margin-bottom: 0.25rem;
+}
+
+.lab-intro {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 0;
+}
+
+/* Grid: as many 220px+ columns as fit.
+   3 across on a laptop, 1 on a phone, with no media query needed. */
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+/* Smaller version of the project card */
+.lab-card {
+  display: flex;
+  flex-direction: column;
+  /* stacks title, text, chips, link */
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem;
+}
+
+.lab-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.lab-card p {
+  font-size: 0.95rem;
+  margin: 0 0 0.75rem;
+  flex-grow: 1;
+  /* pushes the chips and link to the bottom, so cards line up */
+}
+
+/* Tech chips: small mustard pills */
+.lab-tech {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.lab-tech li {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mustard);
+  border: 1px solid var(--mustard);
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+}
+
+.lab-card a {
+  font-weight: 600;
 }
 
 

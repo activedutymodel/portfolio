@@ -27,7 +27,7 @@ const fallbackProjects = [
   {
     id: 3,
     title: "AI Study Assistant",
-    tag: "AI project",
+    tag: "LLM project",
     section: "featured",
     audience: "Students who want answers from their own notes. Upload study material, ask questions, and get answers drawn only from what you uploaded, with sources.",
     built: "A Django REST API using RAG: it splits documents into chunks, stores their embeddings in PostgreSQL with pgvector, finds the most relevant chunks for each question, and sends them to a local Llama 3.2 model (via Ollama) along with the conversation history, so follow-up questions make sense. Questions your notes don't cover get \"not in your materials\" instead of a made-up answer.",
