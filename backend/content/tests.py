@@ -129,3 +129,11 @@ class PostApiTests(APITestCase):
 
     def test_drafts_are_not_found(self):
         self.assertEqual(self.client.get(reverse("post-detail", args=["draft"])).status_code, 404)
+
+    def test_scheduled_posts_stay_hidden(self):
+        from datetime import timedelta
+        from django.utils import timezone
+        Post.objects.create(title="Later", slug="later", summary="s", body="b",
+                            is_published=True, published_at=timezone.now() + timedelta(days=1))
+        titles = [p["title"] for p in self.client.get(reverse("post-list")).data]
+        self.assertNotIn("Later", titles)

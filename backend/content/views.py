@@ -1,7 +1,7 @@
 from rest_framework import generics, permissions
 from rest_framework.response import Response
 from rest_framework.views import APIView
-
+from django.utils import timezone   # add to the imports
 from .models import Project, ContactMessage, LinkClick, Resume, Post
 from .serializers import (
     ProjectSerializer, ContactMessageSerializer, LinkClickSerializer,
@@ -57,19 +57,18 @@ class CurrentResume(APIView):
 
 
 class PostList(generics.ListAPIView):
-    """GET /api/posts/: published posts, newest first."""
     serializer_class = PostListSerializer
     permission_classes = [permissions.AllowAny]
 
     def get_queryset(self):
-        return Post.objects.filter(is_published=True)
+        # Published, and the publish date has arrived
+        return Post.objects.filter(is_published=True, published_at__lte=timezone.now())
 
 
 class PostDetail(generics.RetrieveAPIView):
-    """GET /api/posts/<slug>/: one published post (drafts give a 404)."""
     serializer_class = PostDetailSerializer
     permission_classes = [permissions.AllowAny]
-    lookup_field = "slug"              # find posts by slug instead of id
+    lookup_field = "slug"
 
     def get_queryset(self):
-        return Post.objects.filter(is_published=True)
+        return Post.objects.filter(is_published=True, published_at__lte=timezone.now())
