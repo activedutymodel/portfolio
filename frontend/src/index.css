@@ -553,3 +553,9 @@ html {
 #contact {
   scroll-margin-top: 4rem;
 }
+
+.site-logo {
+  display: block;
+  width: min(100%, 420px);
+  margin: 0 auto 1rem;
+}

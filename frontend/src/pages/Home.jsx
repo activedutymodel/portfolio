@@ -7,6 +7,7 @@ import ContactForm from "../components/ContactForm";
 import fallbackProjects from "../data/projects";
 import c2aLogo from "../assets/c2a-logo.png";
 import starLogo from "../assets/star-logo.svg";
+import logo from "../assets/cyber-snail-logo-wide.png";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
@@ -31,7 +32,7 @@ function Home() {
         return response.json();
       })
       .then((data) => setProjects(data))  // swap in the live data
-      .catch(() => {})                     // keep the backup on any failure
+      .catch(() => { })                     // keep the backup on any failure
       .finally(() => clearTimeout(timeout));
 
     return () => controller.abort();       // cancel if the page closes first
@@ -39,6 +40,7 @@ function Home() {
 
   return (
     <>
+      <img src={logo} alt="Cyber Snail logo" className="site-logo" />
       <h1>Steph Asauskas</h1>
       <p>
         Marine Corps veteran, full-stack developer, & full-time snail parent.
