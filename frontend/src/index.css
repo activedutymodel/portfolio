@@ -559,3 +559,62 @@ html {
   width: min(100%, 420px);
   margin: 0 auto 1rem;
 }
+
+
+
+/* ---------- Phones (600px wide or less) ----------
+   Everything in here ONLY applies on small screens.
+   Laptop and desktop ignore this whole block. */
+
+
+@media (max-width: 600px) {
+
+  /* Menu button: scrolls away with the page instead of
+     floating over the content */
+  .nav-menu {
+    position: absolute;
+  }
+
+  /* A little extra room at the top so the logo clears the menu button,
+     and slimmer side margins so cards get more width */
+  main {
+    padding: 4.5rem 1rem 2rem;
+  }
+
+  /* Links: keep the | dividers, but tighten the spacing
+     and shrink the text a little so all four fit on one line */
+  .links {
+    gap: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .links a+a {
+    padding-left: 0.75rem;
+  }
+
+  /* Cards: less padding inside, less space between them */
+  .project-card,
+  .contact {
+    padding: 1.1rem;
+    margin: 1.5rem 0;
+  }
+
+  /* Smaller logo tile, centered at the top of the card */
+  .card-logo {
+    width: 72px;
+    height: 72px;
+    align-self: center;
+  }
+
+  /* Title and pill: small gap instead of the big desktop gap.
+     First number = space between rows, second = space side by side */
+  .title-row {
+    gap: 0.25rem 1rem;
+  }
+
+  /* Toggle labels (Case study, Demonstration): a bit smaller */
+  .toggle summary {
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
+  }
+}
