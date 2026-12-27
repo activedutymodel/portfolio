@@ -4,8 +4,10 @@ from .models import Project, ContactMessage, LinkClick, Resume, Post
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ["title", "tag", "order", "is_published"]
-    list_editable = ["order", "is_published"]
+    # NEW: section shows in the list, and you can filter by it
+    list_display = ["title", "section", "tag", "order", "is_published"]
+    list_editable = ["section", "order", "is_published"]
+    list_filter = ["section"]
 
 
 @admin.register(ContactMessage)
