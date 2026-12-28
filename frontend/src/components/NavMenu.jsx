@@ -50,6 +50,7 @@ function NavMenu() {
           {/* NavLink marks the current page as active; click closes the menu */}
           <li><NavLink to="/" end onClick={close}>Home</NavLink></li>
           <li><NavLink to="/about" onClick={close}>About</NavLink></li>
+          <li><NavLink to="/resume" onClick={close}>Résumé</NavLink></li>
           <li><NavLink to="/blog" onClick={close}>Blog</NavLink></li>
         </ul>
       )}
