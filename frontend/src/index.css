@@ -634,6 +634,50 @@ html {
 
 
 
+/* ---------- Résumé page (Resume.jsx) ---------- */
+.resume-page {
+  text-align: center;
+}
+
+/* Two buttons side by side, same look as "See Claim²Away live" */
+.resume-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.resume-buttons a {
+  padding: 0.6rem 1.25rem;
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.resume-buttons a:hover {
+  filter: brightness(1.1);
+}
+
+.resume-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Picture of the résumé: a white page with soft rounded corners */
+.resume-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+
+
 /* ---------- Phones (600px wide or less) ----------
    Everything in here ONLY applies on small screens.
    Laptop and desktop ignore this whole block. */

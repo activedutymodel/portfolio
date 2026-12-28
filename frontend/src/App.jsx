@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import Resume from "./pages/Resume";   // NEW
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/resume" element={<Resume />} />   {/* NEW */}
           <Route path="/blog" element={<Blog />} />
           {/* :slug matches any post, e.g. /blog/test-post */}
           <Route path="/blog/:slug" element={<BlogPost />} />
