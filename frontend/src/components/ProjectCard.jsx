@@ -3,23 +3,15 @@ import { track } from "../track";
 function ProjectCard({ title, tag, audience, built, link, linkText, video, logo, trackId, children }) {
   return (
     <article className="project-card">
-      {/* NEW: tag sits on its own line, centered at the very top of the card */}
-      {tag && (
-        <div className="tag-row">
-          <span className="tag">{tag}</span>
-        </div>
-      )}
-
-      <div className="card-top">
-        <div>
-          <div className="title-row">
-            <h2>{title}</h2>
-          </div>
-          <p><strong>Who it's for:</strong> {audience}</p>
-          <p><strong>What I built:</strong> {built}</p>
-        </div>
-        {logo && <img src={logo} alt="" className="card-logo" />}
+      {/* Header row: title (left), tag (center), logo (right) */}
+      <div className="card-header">
+        <h2>{title}</h2>
+        {tag ? <span className="tag">{tag}</span> : <span />}
+        {logo ? <img src={logo} alt="" className="card-logo" /> : <span />}
       </div>
+
+      <p><strong>Who it's for:</strong> {audience}</p>
+      <p><strong>What I built:</strong> {built}</p>
 
       {video && (
         <details className="toggle">
