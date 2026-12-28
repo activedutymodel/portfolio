@@ -195,14 +195,6 @@ iframe {
   color: var(--text);
 }
 
-/* ---------- Card layout: text left, logo right ---------- */
-.card-top {
-  display: flex;
-  gap: 1.5rem;
-  align-items: flex-start;
-  /* lines things up at the top */
-}
-
 /* Logo in a light rounded tile, so dark logos stay visible */
 .card-logo {
   width: 96px;
@@ -210,18 +202,33 @@ iframe {
   object-fit: contain;
   /* fits the whole logo without stretching */
   flex-shrink: 0;
-  /* stops the text from squeezing the logo */
   padding: 0.5rem;
   background: rgba(255, 255, 255, 0.9);
   border-radius: 12px;
 }
 
-/* Phones (600px wide or less): logo moves above the text */
-@media (max-width: 600px) {
-  .card-top {
-    flex-direction: column-reverse;
-  }
+/* ---------- Card header: title left, tag center, logo right ----------
+   Three columns: the outer two share the leftover space equally,
+   so the middle one (the tag) stays truly centered. */
+.card-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
 }
+
+.card-header h2 {
+  margin: 0;
+  justify-self: start;
+}
+
+.card-header .card-logo {
+  justify-self: end;
+}
+
+
+
 
 /* ---------- Main button ("See Claim²Away live") ----------
    ">" means a link directly inside the card, so links inside the
@@ -261,20 +268,7 @@ iframe {
   letter-spacing: 0.1em;
 }
 
-/* Puts the title and the pill side by side */
-.title-row {
-  display: flex;
-  align-items: center;
-  /* lines the pill up with the middle of the title */
-  flex-wrap: wrap;
-  /* pill drops below the title on narrow screens */
-  gap: 6.5rem;
-  /* space between title and pill */
-}
 
-.title-row h2 {
-  margin: 0.5rem 0;
-}
 
 /* ---------- Contact form (ContactForm.jsx) ---------- */
 .contact {
@@ -560,6 +554,84 @@ html {
   margin: 0 auto 1rem;
 }
 
+/* ---------- The Coding Lab (LabCard.jsx) ---------- */
+.lab {
+  margin: 3rem 0 2rem;
+}
+
+/* Section title: same uppercase label style as the toggles */
+.lab h2 {
+  font-family: "Century Gothic", "Questrial", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 1.25rem;
+  text-align: center;
+  color: var(--mustard);
+  margin-bottom: 0.25rem;
+}
+
+.lab-intro {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 0;
+}
+
+/* Grid: as many 220px+ columns as fit.
+   3 across on a laptop, 1 on a phone, with no media query needed. */
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+/* Smaller version of the project card */
+.lab-card {
+  display: flex;
+  flex-direction: column;
+  /* stacks title, text, chips, link */
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem;
+}
+
+.lab-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.lab-card p {
+  font-size: 0.95rem;
+  margin: 0 0 0.75rem;
+  flex-grow: 1;
+  /* pushes the chips and link to the bottom, so cards line up */
+}
+
+/* Tech chips: small mustard pills */
+.lab-tech {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.lab-tech li {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mustard);
+  border: 1px solid var(--mustard);
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+}
+
+.lab-card a {
+  font-weight: 600;
+}
+
 
 
 /* ---------- Phones (600px wide or less) ----------
@@ -599,17 +671,24 @@ html {
     margin: 1.5rem 0;
   }
 
-  /* Smaller logo tile, centered at the top of the card */
-  .card-logo {
-    width: 72px;
-    height: 72px;
-    align-self: center;
+  /* Phones: too narrow for three across, so stack them:
+     logo centered on top, then title, then tag */
+  .card-header {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
   }
 
-  /* Title and pill: small gap instead of the big desktop gap.
-     First number = space between rows, second = space side by side */
-  .title-row {
-    gap: 0.25rem 1rem;
+  .card-header .card-logo {
+    order: -1;
+    /* moves the logo to the top */
+    justify-self: center;
+    width: 72px;
+    height: 72px;
+  }
+
+  .card-header h2 {
+    justify-self: center;
   }
 
   /* Toggle labels (Case study, Demonstration): a bit smaller */

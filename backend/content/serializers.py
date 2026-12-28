@@ -5,7 +5,8 @@ from .models import Project, ContactMessage, LinkClick, Post
 class ProjectSerializer(serializers.ModelSerializer):
     class Meta:
         model = Project
-        fields = ["id", "title", "tag", "audience", "built",
+        # NEW: "section" tells the frontend Featured vs. The Coding Lab
+        fields = ["id", "title", "tag", "section", "audience", "built",
                   "link", "link_text", "video", "order"]
 
 
@@ -34,5 +35,3 @@ class PostDetailSerializer(serializers.ModelSerializer):
     class Meta:
         model = Post
         fields = ["title", "slug", "summary", "body", "published_at"]
-
-

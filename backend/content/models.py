@@ -6,10 +6,19 @@ from django.utils import timezone
 class Project(models.Model):
     """One project card on the portfolio."""
 
+    # NEW: which part of the Home page the card goes in
+    SECTIONS = [
+        ("featured", "Featured"),      # big cards at the top
+        ("lab", "The Coding Lab"),     # smaller cards below
+    ]
+
     title = models.CharField(max_length=100)
     tag = models.CharField(max_length=50, blank=True)          # e.g. "Featured project"
-    audience = models.TextField()                               # "Who it's for"
-    built = models.TextField()                                  # "What I built"
+    section = models.CharField(                                 # NEW
+        max_length=10, choices=SECTIONS, default="featured"
+    )
+    audience = models.TextField()                               # "Who it's for" (lab: what it does)
+    built = models.TextField()                                  # "What I built" (lab: the tech)
     link = models.URLField(blank=True)                          # main button link
     link_text = models.CharField(max_length=100, blank=True)    # button words
     video = models.URLField(blank=True)                         # Vimeo embed URL
@@ -88,4 +97,3 @@ class Post(models.Model):
 
     def __str__(self):
         return self.title
-
